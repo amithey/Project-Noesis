@@ -1,0 +1,8 @@
+{
+  "status": "stopped_wall_budget",
+  "best_centre_fitness": 0.7249451591844842,
+  "wall_hours": 8.615226159294446,
+  "model_promoted": false,
+  "walking_proven": false,
+  "note": "training score only; acceptance requires es_evaluate.py on held-out seeds"
+}

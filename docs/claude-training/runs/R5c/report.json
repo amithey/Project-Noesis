@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "best_centre_fitness": 0.5722269274809617,
+  "wall_hours": 2.129981047047509,
+  "model_promoted": false,
+  "walking_proven": false,
+  "note": "training score only; acceptance requires es_evaluate.py on held-out seeds"
+}
