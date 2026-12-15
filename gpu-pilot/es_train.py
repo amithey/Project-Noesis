@@ -173,6 +173,8 @@ def parser():
     ap.add_argument("--core", type=Path, default=DEFAULT_CORE)
     ap.add_argument("--checkpoint", type=Path, default=DEFAULT_PARENT)
     ap.add_argument("--rng-seed", type=int, default=0)
+    ap.add_argument("--leg-min-weight", type=float, default=0.1,
+                    help="fitness weight of the weakest leg's extended-support share (default 0.1 = unchanged)")
     ap.add_argument("--resume", action="store_true",
                     help="continue an unfinished run in --output from its last completed generation "
                          "(ES optimizer state from opt-state.npz; CMA restarts its covariance; older runs fall back to last-mean-gains.npy "
@@ -195,6 +197,7 @@ def main():
     cache = (args.project / "gpu-pilot/outputs/claude-es/brain-cache").resolve()
     cache.mkdir(parents=True, exist_ok=True)
     _paths(args.core)
+    os.environ["NOESIS_LEG_MIN_WEIGHT"] = str(args.leg_min_weight)  # inherited by spawned workers
     from noesis_gpu.es_brain import Evaluator, dump
     from noesis_gpu.run import file_digest, source_digest
 

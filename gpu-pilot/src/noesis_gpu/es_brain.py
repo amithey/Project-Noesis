@@ -28,6 +28,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import os
+
 import numpy as np
 
 BOUND = 0.5  # original-reference magnitude bound used project-wide
@@ -357,7 +359,10 @@ def fitness(result, stage, displacement_weight=0.05):
            multiplied by the standing fraction (all six legs must participate).
     """
     share = np.clip(np.asarray(result.get("extended_support_share_per_leg", [0] * 6)) / 0.5, 0, 1)
-    all_legs = 0.1 * share.mean() + 0.1 * share.min()  # every leg must carry weight, extended
+    # weakest-leg weight: 0.1 by default; raise it (env NOESIS_LEG_MIN_WEIGHT, es_train --leg-min-weight)
+    # so standing cannot improve by leaning on five legs while one stays unloaded (R8-R9: LF < 0.3)
+    min_w = float(os.environ.get("NOESIS_LEG_MIN_WEIGHT", "0.1"))
+    all_legs = 0.1 * share.mean() + min_w * share.min()  # every leg must carry weight, extended
     if stage == "stand":
         return result["mean_reward"] + all_legs
     per_second = result["forward_mm"] / result["seconds"]
