@@ -22,7 +22,11 @@ They can be rebuilt from the parent checkpoint and `best-gains.npy`. Also not he
 1. `git clone https://github.com/amithey/Project-Noesis.git && git checkout claude/project-thread-bqf8gk`
 2. Get the data from the project owner: `data/` (connectome), `gpu-pilot/outputs/standing-001-train-11000/weights-last.npz` (parent), and `data/kinematics/single_steps_untethered.pkl`.
    The brain cache is rebuilt on first run.
+   The data is in the private repo `amithey/noesis-data`, release `data-v1`: `noesis-data-2026-12-15.zip` (data/ + parent checkpoint) and `noesis-data-extra-2026-12-15.zip` (MANC/).
+   Extract both into the project root (`Expand-Archive <zip> -DestinationPath $root -Force`).
 3. Python environment as in `gpu-pilot/` (FlyGym 2.1, MuJoCo 3.9). Set `--workers` to about physical cores − 1.
+   Point the scripts at the new paths: `$env:NOESIS_PROJECT = $root`. The core `noesis` package comes from branch `codex/brain-body-feedback` (commit `41b5fe6`):
+   `git -C $root worktree add "$root\..\noesis-core" origin/codex/brain-body-feedback`, then `$env:NOESIS_CORE = (Resolve-Path "$root\..\noesis-core\src").Path`.
 4. Either **resume a round exactly** (copy `training-state/<run>/*` into `gpu-pilot/outputs/claude-es/<run>/` first; same command and `--output`, plus `--resume`):
 
 ```
