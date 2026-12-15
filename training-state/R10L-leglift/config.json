@@ -718,5 +718,13 @@
   ],
   "started_unix": 1797331357.962,
   "motor_side_inference": null,
-  "muscle_model": "mean"
+  "muscle_model": "mean",
+  "resumes": [
+    {
+      "unix": 1797335191.411875,
+      "from_generation": 9,
+      "note": "exact: optimizer state from opt-state.npz",
+      "generations_total": 12
+    }
+  ]
 }
