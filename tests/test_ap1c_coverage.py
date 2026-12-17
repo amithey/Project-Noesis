@@ -27,6 +27,7 @@ def test_all_previously_supported_inputs_remain_exact():
 
 
 def test_actual_compiled_floor_collision_coverage_and_native_readonly_inputs():
+    pytest.importorskip('flygym')
     import mujoco
     from ap1c_body import observing_body
     from noesis_gpu.backend import FlyGymBatch

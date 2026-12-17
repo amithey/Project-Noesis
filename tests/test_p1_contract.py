@@ -33,6 +33,7 @@ def test_installed_mujoco_cartesian_force_mapping_and_one_step_impulse():
 
 
 def test_native_zero_time_observer_preserves_inputs_and_real_force_balance():
+    pytest.importorskip('flygym')
     from noesis_gpu.backend import FlyGymBatch
     a=FlyGymBatch(1,'cpu');expected=a.observe();instances=[]
     b=instrumented_body(FlyGymBatch,instances,False)(1,'cpu');actual=b.observe()

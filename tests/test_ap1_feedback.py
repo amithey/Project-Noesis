@@ -56,6 +56,7 @@ def test_contact_summary_uses_same_990_measured_chunks_as_native():
 
 
 def test_real_native_observer_zero_time_exact_inputs_and_no_state_mutation():
+    pytest.importorskip('flygym')
     from ap1_body import observing_body
     from noesis_gpu.backend import FlyGymBatch
     a=FlyGymBatch(1,'cpu');expected=a.observe()

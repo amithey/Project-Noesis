@@ -52,6 +52,7 @@ def test_fused_anatomical_name_does_not_drop_or_double_count_compiled_mass():
 
 
 def test_actual_native_fused_model_mass_contact_measurement_without_steps():
+    pytest.importorskip('flygym')
     import json
     import os
     from pathlib import Path
