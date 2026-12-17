@@ -1,9 +1,9 @@
 import importlib.util
 import subprocess
-
-import pytest
 import sys
 from pathlib import Path
+
+import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/team_chat.py"
 
