@@ -44,7 +44,7 @@ def test_registered_replay_parent_and_replication_seeds_only():
 
 
 def test_reward_motor_and_native_run_configuration_ast_unchanged():
-    here=Path(__file__).parent
+    here=Path(__file__).parents[1]/'scripts'
     old,new=(ast.parse((here/name).read_text()) for name in ('ed1_worker.py','ed2_worker.py'))
     for name in ('factory','observed_pad'):
         get=lambda tree:next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==name)  # noqa: B023

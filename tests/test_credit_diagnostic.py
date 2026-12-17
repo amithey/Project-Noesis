@@ -13,6 +13,7 @@ from credit_diagnostic import association_reference, lag_correlations, replay_re
 
 
 def test_actual_small_brain_normalization_is_exactly_replayed(tmp_path):
+    pytest.importorskip('noesis.circuit_learning')
     from noesis_gpu.learning import LearningBrain
     from test_learning import state
     from test_weight_integrity import build

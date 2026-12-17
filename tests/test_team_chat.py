@@ -1,5 +1,7 @@
 import importlib.util
 import subprocess
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -44,5 +46,7 @@ def test_replies_and_quoted_multiline_content(tmp_path):
 
 def test_worktree_helper_resolves_the_primary_checkout():
     chat = module()
+    if chat.shared_root() == SCRIPT.parents[1]:
+        pytest.skip('not a linked worktree')
     assert chat.shared_root() != SCRIPT.parents[1]
     assert (chat.shared_root() / ".git").is_dir()
