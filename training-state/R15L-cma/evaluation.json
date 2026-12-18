@@ -1,0 +1,449 @@
+{
+  "legs": "real",
+  "muscle_model": "mean",
+  "motor_side_inference": null,
+  "label": "R15L-cma leg-min-weight 0.5",
+  "gains": "outputs\\claude-es\\R15L-cma\\best-gains.npy",
+  "held_out_seeds": [
+    20001,
+    20002,
+    20003
+  ],
+  "seconds": 5.0,
+  "candidate": [
+    {
+      "seed": 20001,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": 0.34115118119930554,
+      "mean_reward_v7_stand": 0.6670509455012223,
+      "mean_reward_v8_step": 0.34115118119930554,
+      "standing_fraction": 0.9353535353535354,
+      "mean_stance_slip_mm_s": 2.594054959411767,
+      "mean_uprightness": 0.9065322102413044,
+      "mean_height_mm": 1.1919560410404921,
+      "min_height_mm": 0.605180882127184,
+      "mean_supporting_feet": 2.8212121212121213,
+      "forward_mm": 2.058392275532268,
+      "path_mm": 9.594402632331537,
+      "touchdowns_per_leg": [
+        54,
+        39,
+        66,
+        33,
+        68,
+        52
+      ],
+      "debounced_steps_per_leg": [
+        10,
+        6,
+        3,
+        3,
+        8,
+        4
+      ],
+      "extended_support_share_per_leg": [
+        0.4121,
+        0.4596,
+        0.704,
+        0.2374,
+        0.5556,
+        0.4525
+      ],
+      "stride_mm_per_leg": [
+        0.4961,
+        0.9587,
+        1.3143,
+        0.5288,
+        1.4007,
+        0.6515
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wall_seconds": 73.32351529970765,
+      "total_spikes": 7466655
+    },
+    {
+      "seed": 20002,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": 0.35908849035936463,
+      "mean_reward_v7_stand": 0.7140844793216201,
+      "mean_reward_v8_step": 0.35908849035936463,
+      "standing_fraction": 0.9666666666666667,
+      "mean_stance_slip_mm_s": 2.3052953601448603,
+      "mean_uprightness": 0.9292653598536023,
+      "mean_height_mm": 1.0848140770848065,
+      "min_height_mm": 0.638153354156068,
+      "mean_supporting_feet": 2.5646464646464646,
+      "forward_mm": -0.20956931424196729,
+      "path_mm": 7.380820578653729,
+      "touchdowns_per_leg": [
+        31,
+        49,
+        49,
+        46,
+        58,
+        50
+      ],
+      "debounced_steps_per_leg": [
+        8,
+        4,
+        7,
+        8,
+        7,
+        1
+      ],
+      "extended_support_share_per_leg": [
+        0.2737,
+        0.5172,
+        0.5051,
+        0.4253,
+        0.4111,
+        0.4162
+      ],
+      "stride_mm_per_leg": [
+        0.5191,
+        0.8305,
+        1.308,
+        0.4822,
+        1.0852,
+        0.4951
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        0.9828,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wall_seconds": 72.97239469969645,
+      "total_spikes": 6756207
+    },
+    {
+      "seed": 20003,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": 0.28039040123517156,
+      "mean_reward_v7_stand": 0.6198090890964201,
+      "mean_reward_v8_step": 0.28039040123517156,
+      "standing_fraction": 0.908080808080808,
+      "mean_stance_slip_mm_s": 2.698157115922199,
+      "mean_uprightness": 0.8994792780173263,
+      "mean_height_mm": 1.1845804458322535,
+      "min_height_mm": 0.6401821956064955,
+      "mean_supporting_feet": 2.6616161616161618,
+      "forward_mm": -0.449222186564575,
+      "path_mm": 10.221301408250458,
+      "touchdowns_per_leg": [
+        40,
+        50,
+        61,
+        26,
+        67,
+        36
+      ],
+      "debounced_steps_per_leg": [
+        7,
+        7,
+        5,
+        1,
+        5,
+        10
+      ],
+      "extended_support_share_per_leg": [
+        0.3525,
+        0.5081,
+        0.6111,
+        0.2495,
+        0.5949,
+        0.3455
+      ],
+      "stride_mm_per_leg": [
+        0.5281,
+        0.8312,
+        1.5499,
+        0.5729,
+        1.2184,
+        0.5295
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wall_seconds": 74.19620520016178,
+      "total_spikes": 7808491
+    }
+  ],
+  "parent": [
+    {
+      "seed": 20001,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": -0.24204854554517466,
+      "mean_reward_v7_stand": -0.03602921237094115,
+      "mean_reward_v8_step": -0.24204854554517466,
+      "standing_fraction": 0.49797979797979797,
+      "mean_stance_slip_mm_s": 3.0064189533852366,
+      "mean_uprightness": 0.7962532010347168,
+      "mean_height_mm": 1.4107648433857976,
+      "min_height_mm": 0.6673801695227628,
+      "mean_supporting_feet": 2.3777777777777778,
+      "forward_mm": -0.6882492125142832,
+      "path_mm": 14.991624192303235,
+      "touchdowns_per_leg": [
+        74,
+        12,
+        60,
+        30,
+        65,
+        33
+      ],
+      "debounced_steps_per_leg": [
+        4,
+        2,
+        5,
+        2,
+        4,
+        6
+      ],
+      "extended_support_share_per_leg": [
+        0.6232,
+        0.0778,
+        0.4616,
+        0.197,
+        0.5616,
+        0.4485
+      ],
+      "stride_mm_per_leg": [
+        1.4552,
+        1.1566,
+        2.0286,
+        0.6615,
+        1.9153,
+        0.9442
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9879,
+        0.9919
+      ],
+      "wall_seconds": 70.71794130001217,
+      "total_spikes": 6545495
+    },
+    {
+      "seed": 20002,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": 0.1669762166334869,
+      "mean_reward_v7_stand": 0.4665914494373131,
+      "mean_reward_v8_step": 0.1669762166334869,
+      "standing_fraction": 0.8131313131313131,
+      "mean_stance_slip_mm_s": 3.1417269465182387,
+      "mean_uprightness": 0.8138885932673493,
+      "mean_height_mm": 1.2127128897818922,
+      "min_height_mm": 0.7102353613215207,
+      "mean_supporting_feet": 2.6373737373737374,
+      "forward_mm": 1.702823785007506,
+      "path_mm": 16.332520264983323,
+      "touchdowns_per_leg": [
+        76,
+        15,
+        69,
+        41,
+        49,
+        40
+      ],
+      "debounced_steps_per_leg": [
+        3,
+        5,
+        4,
+        5,
+        6,
+        2
+      ],
+      "extended_support_share_per_leg": [
+        0.701,
+        0.1384,
+        0.4525,
+        0.2687,
+        0.3495,
+        0.7273
+      ],
+      "stride_mm_per_leg": [
+        1.5041,
+        0.931,
+        1.6179,
+        0.6017,
+        1.2807,
+        0.9205
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wall_seconds": 68.37188819982111,
+      "total_spikes": 5135361
+    },
+    {
+      "seed": 20003,
+      "seconds": 5.0,
+      "objective": "curriculum-gripped-step-v8",
+      "mean_reward": -0.14559686744640915,
+      "mean_reward_v7_stand": 0.10982307675665812,
+      "mean_reward_v8_step": -0.14559686744640915,
+      "standing_fraction": 0.5878787878787879,
+      "mean_stance_slip_mm_s": 3.180384619617365,
+      "mean_uprightness": 0.7989810884131558,
+      "mean_height_mm": 1.3758629326017242,
+      "min_height_mm": 0.7333653429418532,
+      "mean_supporting_feet": 2.6262626262626263,
+      "forward_mm": -0.038426488809002624,
+      "path_mm": 13.844283059770282,
+      "touchdowns_per_leg": [
+        84,
+        12,
+        53,
+        22,
+        74,
+        56
+      ],
+      "debounced_steps_per_leg": [
+        4,
+        1,
+        6,
+        2,
+        7,
+        5
+      ],
+      "extended_support_share_per_leg": [
+        0.7162,
+        0.0616,
+        0.5556,
+        0.204,
+        0.4758,
+        0.6071
+      ],
+      "stride_mm_per_leg": [
+        1.8035,
+        1.1975,
+        2.1238,
+        0.6536,
+        1.9214,
+        0.9829
+      ],
+      "extended_share_per_leg": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9919
+      ],
+      "wall_seconds": 72.31950190011412,
+      "total_spikes": 6801179
+    }
+  ],
+  "stand_gate": {
+    "no_physics_errors": true,
+    "standing_ge_0.97_every_seed": false,
+    "uprightness_ge_0.85_every_seed": true,
+    "slip_not_worse_than_parent_mean": true,
+    "every_leg_extended_support_ge_0.3_every_seed": false,
+    "v7_reward_beats_parent_every_seed": true
+  },
+  "walk_gate": {
+    "no_physics_errors": true,
+    "forward_ge_2mm_every_seed": false,
+    "standing_ge_0.90_every_seed": true,
+    "stepping_4plus_legs_3plus_touchdowns": true,
+    "real_steps_4plus_legs_2plus_debounced_steps": true,
+    "all_6_legs_2plus_debounced_steps": false,
+    "every_leg_extended_support_ge_0.2_every_seed": true,
+    "every_leg_stride_ge_0.3mm_every_seed": true,
+    "forward_beats_parent_every_seed": false
+  },
+  "stand_gate_passed": false,
+  "walk_gate_passed": false,
+  "model_promoted": false,
+  "walking_proven": false,
+  "video": {
+    "seed": 20001,
+    "seconds": 10.0,
+    "objective": "curriculum-gripped-step-v8",
+    "mean_reward": 0.3737895321249164,
+    "mean_reward_v7_stand": 0.7117690357319523,
+    "mean_reward_v8_step": 0.3737895321249164,
+    "standing_fraction": 0.9633165829145729,
+    "mean_stance_slip_mm_s": 2.5861338364262827,
+    "mean_uprightness": 0.9083058030230738,
+    "mean_height_mm": 1.186853445032268,
+    "min_height_mm": 0.605180882127184,
+    "mean_supporting_feet": 2.8547738693467335,
+    "forward_mm": 3.105696720352688,
+    "path_mm": 17.149995442057445,
+    "touchdowns_per_leg": [
+      109,
+      103,
+      129,
+      72,
+      143,
+      77
+    ],
+    "debounced_steps_per_leg": [
+      15,
+      13,
+      9,
+      7,
+      11,
+      11
+    ],
+    "extended_support_share_per_leg": [
+      0.4402,
+      0.5276,
+      0.6809,
+      0.2573,
+      0.5518,
+      0.397
+    ],
+    "stride_mm_per_leg": [
+      0.4974,
+      0.8621,
+      1.1055,
+      0.4952,
+      1.2181,
+      0.5644
+    ],
+    "extended_share_per_leg": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "wall_seconds": 102.543680800125,
+    "total_spikes": 15527219,
+    "video": "C:\\Users\\danhe\\Downloads\\noesis\\Project-Noesis\\gpu-pilot\\outputs\\claude-es\\R15L-cma\\eval\\fly-10s.mp4",
+    "frames": 301
+  },
+  "wall_seconds": 186.38003873825073
+}
