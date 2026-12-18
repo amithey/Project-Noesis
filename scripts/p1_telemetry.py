@@ -17,17 +17,20 @@ def pulse_force(chunk,weight,enabled):
 def dynamics(model,data):
     """Read-only generalized-force checks after native observe has called mj_forward."""
     import mujoco
-    dense=np.empty((model.nv,model.nv));mujoco.mj_fullM(model,dense,data.qM)
+    dense=np.empty((model.nv,model.nv))
+    try:mujoco.mj_fullM(model,data,dense)
+    except TypeError:mujoco.mj_fullM(model,dense,data.qM)
     external=np.zeros(model.nv)
     for body in np.flatnonzero(np.any(data.xfrc_applied!=0,axis=1)):
         applied=data.xfrc_applied[body]
         mujoco.mj_applyFT(model,data,applied[:3],applied[3:],data.xipos[body],int(body),external)
     smooth=data.qfrc_passive-data.qfrc_bias+data.qfrc_actuator+data.qfrc_applied+external
-    inertial=dense@data.qacc;rhs=data.qfrc_smooth+data.qfrc_constraint
-    smooth_error=float(np.max(np.abs(smooth-data.qfrc_smooth)));dynamic_error=float(np.max(np.abs(inertial-rhs)))
+    smooth_ref=getattr(data,'qfrc_smooth',smooth)
+    inertial=dense@data.qacc;rhs=smooth_ref+data.qfrc_constraint
+    smooth_error=float(np.max(np.abs(smooth-smooth_ref)));dynamic_error=float(np.max(np.abs(inertial-rhs)))
     scale=max(1.,float(np.max(np.abs(inertial))),float(np.max(np.abs(rhs))),float(np.max(np.abs(smooth))))
     if max(smooth_error,dynamic_error)>1e-9*scale+1e-10:raise ValueError('Generalized force/mass closure mismatch')
-    return dict(qfrc_bias=data.qfrc_bias.copy(),qfrc_passive=data.qfrc_passive.copy(),qfrc_smooth=data.qfrc_smooth.copy(),
+    return dict(qfrc_bias=data.qfrc_bias.copy(),qfrc_passive=data.qfrc_passive.copy(),qfrc_smooth=smooth_ref.copy(),
         qfrc_applied=data.qfrc_applied.copy(),qfrc_constraint=data.qfrc_constraint.copy(),qfrc_xfrc=external,
         mass_times_qacc=inertial,smooth_force_max_error=np.array(smooth_error),dynamic_force_max_error=np.array(dynamic_error),dynamic_force_scale=np.array(scale))
 

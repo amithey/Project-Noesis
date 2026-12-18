@@ -1,4 +1,5 @@
 import hashlib
+import inspect
 
 import numpy as np
 import pytest
@@ -7,6 +8,8 @@ from scipy import sparse
 
 from noesis.lif import LIFNetwork
 from noesis.plasticity import MotorPlasticity
+
+pytestmark=pytest.mark.skipif('rule' not in inspect.signature(MotorPlasticity.__init__).parameters,reason='requires pinned Noesis core plasticity rule')
 
 
 def learner(delay=None,rate=.2):

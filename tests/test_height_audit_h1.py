@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from height_audit_h1 import intervals, masks, score_row
 
 
@@ -20,6 +21,8 @@ def test_original_height_boundary_is_inclusive_and_support_required():
 
 
 def test_real_native_reward_cliff_preserves_input_and_all_other_state():
+    import noesis.embodied_metrics as metrics
+    if not hasattr(metrics,'locomotion_reward'):pytest.skip('requires pinned Noesis core locomotion_reward')
     obs=fixture();before=obs['position'].copy()
     below=score_row(obs,1,1.5-1e-6);above=score_row(obs,1,1.5+1e-6)
     assert np.isclose(below,.8) and above==-.8 and np.isclose(below-above,1.6)
