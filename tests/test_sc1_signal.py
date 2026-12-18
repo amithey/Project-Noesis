@@ -1,3 +1,5 @@
+import inspect
+
 import numpy as np
 import pytest
 from sc1_signal import lag_correlation, normalized_signal
@@ -6,7 +8,10 @@ from scipy import sparse
 from noesis.lif import LIFNetwork
 from noesis.plasticity import MotorPlasticity
 
+_needs_rule=pytest.mark.skipif('rule' not in inspect.signature(MotorPlasticity.__init__).parameters,reason='requires pinned Noesis core plasticity rule')
 
+
+@_needs_rule
 def test_reconstruction_matches_actual_native_updates_without_network_integration():
     net=LIFNetwork(sparse.csr_matrix(np.array([[0.,3.,4.],[0.,0.,-2.],[1.,0.,0.]])))
     learner=MotorPlasticity(net,[2],learning_rate=0,rule='perturbation',normalize_reward_error=True,bias_correct_reward_error=True)
